@@ -11,16 +11,9 @@ configure_livekit()
 server = AgentServer()
 
 
-@server.rtc_session(agent_name="pdf-rag-assistant")
+@server.rtc_session(agent_name="medic-voice-ai")
 async def entrypoint(ctx: JobContext) -> None:
-    graph = build_graph()
-    agent = Agent(
-        instructions=(
-            "PDF voice assistant. Cover all relevant search_docs points briefly with "
-            "exact PDF wording, or say you don't know."
-        ),
-        llm=langchain.LLMAdapter(graph=graph),
-    )
+    agent = Agent(instructions="", llm=langchain.LLMAdapter(graph=build_graph()))
     session = AgentSession(
         stt=inference.STT(model="deepgram/nova-3-general"),
         tts=inference.TTS(
@@ -33,7 +26,7 @@ async def entrypoint(ctx: JobContext) -> None:
     await ctx.connect()
     await session.start(agent=agent, room=ctx.room)
     await session.generate_reply(
-        instructions="Greet the user in one short sentence."
+        instructions="Greet the user in short sentence."
     )
 
 

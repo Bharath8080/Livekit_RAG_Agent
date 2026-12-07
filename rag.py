@@ -1,6 +1,3 @@
-from functools import lru_cache
-from pathlib import Path
-
 from langchain.agents import create_agent
 from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_core.messages import ToolMessage
@@ -10,7 +7,7 @@ from langchain_qdrant import FastEmbedSparse, QdrantVectorStore, RetrievalMode
 
 
 class VoiceGraph:
-    """Prevent raw tool output from being spoken by the voice agent."""
+    """Stops the voice agent from speaking raw tool output."""
 
     def __init__(self, graph):
         self._g = graph
@@ -21,50 +18,39 @@ class VoiceGraph:
     async def astream(self, *args, **kwargs):
         async for item in self._g.astream(*args, **kwargs):
             token = item[0] if isinstance(item, tuple) else item
-            if isinstance(token, ToolMessage):
-                continue
-            yield item
+            if not isinstance(token, ToolMessage):
+                yield item
 
 
-PROJECT_DIR = Path(__file__).resolve().parent
-QDRANT_PATH = PROJECT_DIR / "qdrant_db"
-COLLECTION_NAME = "docs_info"
-EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
-SPARSE_MODEL = "Qdrant/bm25"
-
-
-@lru_cache(maxsize=1)
 def build_graph():
-    if not QDRANT_PATH.is_dir():
-        raise FileNotFoundError(
-            f"Qdrant database not found at {QDRANT_PATH}. Run ingest.py first."
-        )
-
-    dense = FastEmbedEmbeddings(model_name=EMBEDDING_MODEL)
-    sparse = FastEmbedSparse(model_name=SPARSE_MODEL)
-    vector_db = QdrantVectorStore.from_existing_collection(
-        embedding=dense,
-        sparse_embedding=sparse,
-        path=str(QDRANT_PATH),
-        collection_name=COLLECTION_NAME,
+    # Settings must match ingest.py
+    vs = QdrantVectorStore.from_existing_collection(
+        embedding=FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5"),
+        sparse_embedding=FastEmbedSparse(model_name="Qdrant/bm25"),
+        path="./qdrant_db",
+        collection_name="docs_info",
         retrieval_mode=RetrievalMode.HYBRID,
     )
-    retriever = vector_db.as_retriever(search_kwargs={"k": 4})
 
     @tool
     def search_docs(query: str) -> str:
-        """Search indexed PDFs using dense and BM25 retrieval."""
-        documents = retriever.invoke(query)
-        if not documents:
-            return "No relevant information was found in the indexed PDF."
-        return "\n\n".join(document.page_content for document in documents)
+        """Search the indexed PDFs for information relevant to the question."""
+        return "\n\n".join(d.page_content for d in vs.similarity_search(query, k=4))
 
-    graph = create_agent(
-        model=ChatGroq(model="openai/gpt-oss-20b", temperature=0),
-        tools=[search_docs],
-        system_prompt=(
-            "PDF voice assistant. Always call search_docs; cover all relevant points "
-            "briefly with exact PDF wording, no lists. Else say you don't know."
-        ),
+    return VoiceGraph(
+        create_agent(
+            model=ChatGroq(model="openai/gpt-oss-20b", temperature=0.2),
+            tools=[search_docs],
+            system_prompt=(
+                "You are a friendly voice assistant that answers questions about the user's PDF documents. "
+                "For any question about the documents, call search_docs first and answer only from what it returns. "
+                "If the answer isn't there, say you don't know. Never guess or use outside knowledge. "
+                "Reply in one to three short, natural spoken sentences, with no lists, markdown or symbols. "
+                "Put the facts in your own words rather than reading the text word for word. "
+                "Say numbers, dates and names the way a person would say them aloud. "
+                "Don't mention tools, searching or the retrieval process. "
+                "For greetings or small talk, reply briefly without searching. "
+                "If the question is unclear, ask one short clarifying question."
+            ),
+        )
     )
-    return VoiceGraph(graph)
