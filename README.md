@@ -21,12 +21,6 @@ By default, ingestion recursively indexes every PDF in `data/`:
 uv run python ingest.py
 ```
 
-You can provide a different directory:
-
-```powershell
-uv run python ingest.py path\to\pdfs
-```
-
 Ingestion recreates the hybrid `docs_info` collection in the local `qdrant_db` directory.
 Run ingestion again whenever you want to replace the indexed PDFs.
 Local Qdrant storage is single-process: stop the agent before re-ingesting or

@@ -35,22 +35,21 @@ def build_graph():
     @tool
     def search_docs(query: str) -> str:
         """Search the indexed PDFs for information relevant to the question."""
-        return "\n\n".join(d.page_content for d in vs.similarity_search(query, k=4))
+        docs = vs.similarity_search(query, k=4)
+        pages = [doc.page_content for doc in docs]
+        return "\n\n".join(pages)
 
     return VoiceGraph(
         create_agent(
             model=ChatGroq(model="openai/gpt-oss-20b", temperature=0.2),
             tools=[search_docs],
             system_prompt=(
-                "You are a friendly voice assistant that answers questions about the user's PDF documents. "
-                "For any question about the documents, call search_docs first and answer only from what it returns. "
-                "If the answer isn't there, say you don't know. Never guess or use outside knowledge. "
-                "Reply in one to three short, natural spoken sentences, with no lists, markdown or symbols. "
-                "Put the facts in your own words rather than reading the text word for word. "
-                "Say numbers, dates and names the way a person would say them aloud. "
-                "Don't mention tools, searching or the retrieval process. "
-                "For greetings or small talk, reply briefly without searching. "
-                "If the question is unclear, ask one short clarifying question."
+                "You are a friendly voice assistant. For knowledge-based questions, "
+                "call `search_docs` first and answer only from retrieved context. "
+                "Never guess or fabricate. If information is missing, say you don't know. "
+                "Reply in 1–3 short, natural spoken sentences without lists or markdown. "
+                "For greetings and small talk, respond normally without searching. "
+                "Never mention tools or retrieval."
             ),
         )
     )
