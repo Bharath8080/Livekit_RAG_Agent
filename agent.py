@@ -8,14 +8,14 @@ from livekit.agents import (
     cli,
     inference,
 )
-from livekit.plugins import langchain, silero
-from langsmith.integrations.livekit import configure_livekit
+from livekit.plugins import langchain, silero, fishaudio , deepgram, assemblyai
+# from langsmith.integrations.livekit import configure_livekit
 
 from rag import build_graph
 
 # Load environment variables and enable LangSmith tracing
 load_dotenv()
-configure_livekit()
+# configure_livekit()
 
 # Create the LiveKit agent server
 server = AgentServer()
@@ -33,12 +33,14 @@ async def entrypoint(ctx: JobContext) -> None:
 
     # Configure the voice pipeline (STT, TTS, VAD, and turn detection)
     session = AgentSession(
-        stt=inference.STT(
-            model="assemblyai/assemblyai-stt-3-7-realtime-agent",
-            language="en"),
-        tts=inference.TTS(
-            model="cartesia/sonic-3.6",
-            voice="9626c31c-bec5-4cca-baa8-f8ba9e84c8bc"),
+        stt=assemblyai.STT(
+        model="assemblyai-stt-3-7-realtime-agent",
+        min_turn_silence=100,
+        max_turn_silence=500,
+        vad_threshold=0.3,
+    ),
+        # tts="inworld/inworld-tts-2-flash:Ashley",
+        tts = fishaudio.TTS(model="fishaudio/drama-3"),
         vad=silero.VAD.load(),
         turn_handling=TurnHandlingOptions(
             turn_detection=inference.TurnDetector(),

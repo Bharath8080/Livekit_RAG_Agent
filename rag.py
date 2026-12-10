@@ -41,7 +41,7 @@ def build_graph():
 
     return VoiceGraph(
         create_agent(
-            model=ChatGroq(model="openai/gpt-oss-20b", temperature=0.2),
+            model=ChatGroq(model="openai/gpt-oss-20b", temperature=0.1),
             tools=[search_docs],
             system_prompt=(
                 "You are a friendly voice assistant. For knowledge-based questions, "
