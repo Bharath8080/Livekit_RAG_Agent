@@ -1,14 +1,12 @@
 [project]
-name = "video-ai"
+name = "finance-voice-ai"
 version = "0.1.0"
-description = "Add your description here"
+description = "LiveKit and LangChain Finance Advisor voice agent with hybrid Qdrant RAG and Tavily web search"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastembed>=0.9.1",
-    "langchain>=1.5.2",
     "langchain-community>=0.4.2",
-    "langchain-google-genai>=4.5.4",
     "langchain-groq>=1.2.1",
     "langchain-qdrant>=1.2.0",
     "langchain-tavily>=0.2.18",

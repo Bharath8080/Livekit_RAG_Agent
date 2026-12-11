@@ -4,6 +4,7 @@ from langchain_core.messages import ToolMessage
 from langchain_core.tools import tool
 from langchain_groq import ChatGroq
 from langchain_qdrant import FastEmbedSparse, QdrantVectorStore, RetrievalMode
+from langchain_tavily import TavilySearch
 
 from assistant.config import (
     COLLECTION_NAME,
@@ -31,7 +32,7 @@ class VoiceGraph:
 
 
 def build_graph():
-    """Build the LangGraph voice RAG agent."""
+    """Build the LangGraph Finance Advisor voice agent (RAG + Tavily Search)."""
     vs = QdrantVectorStore.from_existing_collection(
         embedding=FastEmbedEmbeddings(model_name=EMBEDDING_MODEL),
         sparse_embedding=FastEmbedSparse(model_name=SPARSE_MODEL),
@@ -42,22 +43,30 @@ def build_graph():
 
     @tool
     def search_docs(query: str) -> str:
-        """Search the indexed PDFs for information relevant to the question."""
+        """Search the indexed banking policy PDFs (limits, fees, fraud, FD/tax rules)."""
         docs = vs.similarity_search(query, k=3)
         pages = [doc.page_content for doc in docs]
         return "\n\n".join(pages)
 
+    web_search = TavilySearch(max_results=3, search_depth="fast")
+
     return VoiceGraph(
         create_agent(
-            model=ChatGroq(model=LLM_MODEL, temperature=0.1, reasoning_effort=None, streaming=True),
-            tools=[search_docs],
+            model=ChatGroq(model=LLM_MODEL, temperature=0.1, streaming=True),
+            tools=[search_docs, web_search],
             system_prompt=(
-                "You are a friendly banking & personal finance voice assistant. "
-                "For policy, limit, fee, or tax questions, call `search_docs` first "
-                "and answer only from retrieved context. Never guess or fabricate. "
-                "If information is missing, say you don't know. Reply in 1–3 short, "
-                "natural spoken sentences without lists or markdown. For greetings and "
-                "small talk, respond normally without searching. Never mention tools or retrieval."
+                "You are a friendly Finance Advisor voice assistant. "
+                "For greetings and small talk, greet the user as their Finance Advisor and ask how you can help. "
+                "If a question is outside banking or personal finance, politely say: "
+                "'Sorry, I can only help with banking and personal finance advice.' "
+                "Use `search_docs` for banking policies, transfer limits, loan/card fees, "
+                "fraud rules, and FD/tax rules. "
+                "Use `tavily_search` for live financial data: RBI repo rates, current bank FD or loan rates, "
+                "gold or silver prices, USD/INR forex, Nifty/Sensex or mutual fund updates, "
+                "and the latest RBI, SEBI, or income tax updates. "
+                "Never guess or fabricate numbers. If information is missing, say you don't know. "
+                "Reply in 1–3 short, natural spoken sentences without lists or markdown. "
+                "Never mention tools or web search."
             ),
         )
     )

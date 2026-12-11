@@ -1,32 +1,34 @@
-# PDF RAG voice assistant
+# Finance Advisor Voice Assistant
 
-This project includes a simple LiveKit voice agent that answers questions using a
-local Qdrant index built from a PDF. LangChain's `create_agent` provides the
-Groq-powered RAG tool, and LiveKit's LangChain adapter connects it to voice.
+A real-time LiveKit + LangChain Finance Advisor voice agent powered by Groq, AssemblyAI STT, Fish Audio TTS, hybrid Qdrant RAG (`search_docs`), and live Tavily web search (`tavily_search`).
+
+## Project Structure
+
+- `agent.py` — LiveKit `AgentServer` entrypoint and voice pipeline
+- `ingest.py` — Indexes PDFs from `data/` into the local `qdrant_db` collection
+- `assistant/` — Modular config and LangGraph agent (`search_docs` + `TavilySearch`)
 
 ## Setup
 
-Copy `.env.example` to `.env` and fill in the LiveKit and Groq credentials.
-Install the project dependencies:
+Copy `.env.example` to `.env` and fill in your credentials (`LIVEKIT_*`, `GROQ_API_KEY`, `TAVILY_API_KEY`, `ASSEMBLYAI_API_KEY`, `FISH_API_KEY`).
+
+Install dependencies:
 
 ```powershell
 uv sync
 ```
 
-## Index PDFs
+## Index Banking PDFs
 
-By default, ingestion recursively indexes every PDF in `data/`:
+Ingestion recursively indexes every PDF in `data/` (`payments.pdf`, `loans_cards.pdf`, `fraud_rules.pdf`, `fd_tax.pdf`):
 
 ```powershell
 uv run python ingest.py
 ```
 
-Ingestion recreates the hybrid `docs_info` collection in the local `qdrant_db` directory.
-Run ingestion again whenever you want to replace the indexed PDFs.
-Local Qdrant storage is single-process: stop the agent before re-ingesting or
-starting another agent process that uses the same database.
+Local Qdrant storage is single-process: stop any running agent before re-ingesting.
 
-## Run the voice agent
+## Run the Voice Agent
 
 Run in terminal console mode:
 
@@ -38,4 +40,17 @@ Run as a LiveKit development agent:
 
 ```powershell
 uv run python agent.py dev
+```
+
+Deploy updates to LiveKit Cloud:
+
+```powershell
+lk agent deploy
+```
+
+
+Deploy updates to LiveKit Cloud:
+
+```powershell
+lk agent deploy
 ```

@@ -22,11 +22,12 @@ server = AgentServer()
 async def entrypoint(ctx: JobContext) -> None:
     """Entry point for the voice RAG agent."""
 
-    # Initialize the LangGraph Banking & Personal Finance Advisor agent
+    # Initialize the LangGraph Finance Advisor agent
     agent = Agent(
         instructions=(
-            "You are a friendly, helpful Banking and Personal Finance Advisor. "
-            "Speak naturally and concisely in 1–3 short sentences without markdown or lists."
+            "You are a friendly Finance Advisor. Only answer banking and personal finance "
+            "questions; politely decline off-topic requests. Speak naturally in 1–3 short "
+            "sentences without markdown or lists."
         ),
         llm=langchain.LLMAdapter(graph=build_graph()),
     )
@@ -54,8 +55,7 @@ async def entrypoint(ctx: JobContext) -> None:
     # Generate initial greeting
     await session.generate_reply(
         instructions=(
-            "Greet the user warmly as their Banking and Personal Finance Advisor, "
-            "and ask how you can help today."
+            "Greet the user warmly as their Finance Advisor and ask how you can help today."
         )
     )
 
