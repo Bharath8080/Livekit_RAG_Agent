@@ -183,15 +183,6 @@ wheels = [
 ]
 
 [[package]]
-name = "cachetools"
-version = "8.0.5"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz", hash = "sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300", size = 55050, upload-time = "2026-12-01T22:56:24.833Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/5b/ccd719f903d8b6afef153162b51d90fb39fd3fa839203f717b61b6bf1594/cachetools-8.0.5-py3-none-any.whl", hash = "sha256:bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6", size = 19843, upload-time = "2026-12-01T22:56:23.294Z" },
-]
-
-[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -1311,15 +1302,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/03/46/3904adfe4d30a4f20a585650c394467755769f222d1933833146601ddb62/langsmith-0.16.3.tar.gz", hash = "sha256:d0e269f95686130670259929d00a99e5a1b94f660ba750098c9eab60b97a772a", size = 5141405, upload-time = "2026-11-29T17:51:50.243Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/5d/f1495073267c26f4e5f4c826de288ece92fe906137f04eb64d207f49dd8b/langsmith-0.16.3-py3-none-any.whl", hash = "sha256:2df8fa8250733a449081896f239f071f6c861a59e7c904cfd5e74ca738f2778c", size = 1046941, upload-time = "2026-11-29T17:51:48.361Z" },
-]
-
-[package.optional-dependencies]
-livekit = [
-    { name = "cachetools" },
-    { name = "livekit-agents" },
-    { name = "opentelemetry-api" },
-    { name = "opentelemetry-exporter-otlp-proto-http" },
-    { name = "opentelemetry-sdk" },
 ]
 
 [[package]]
@@ -3483,7 +3465,6 @@ dependencies = [
     { name = "langchain-tavily" },
     { name = "langchain-text-splitters" },
     { name = "langgraph" },
-    { name = "langsmith", extra = ["livekit"] },
     { name = "livekit-agents", extra = ["assemblyai", "deepgram", "elevenlabs", "fishaudio", "google", "groq", "langchain", "mcp", "silero", "turn-detector"] },
     { name = "livekit-plugins-cartesia" },
     { name = "livekit-plugins-langchain" },
@@ -3503,7 +3484,6 @@ requires-dist = [
     { name = "langchain-tavily", specifier = ">=0.2.18" },
     { name = "langchain-text-splitters", specifier = ">=1.2.0" },
     { name = "langgraph", specifier = ">=1.2.24" },
-    { name = "langsmith", extras = ["livekit"], specifier = ">=0.16.3" },
     { name = "livekit-agents", extras = ["assemblyai", "deepgram", "elevenlabs", "fishaudio", "google", "groq", "langchain", "mcp", "silero", "turn-detector"], specifier = "~=1.8" },
     { name = "livekit-plugins-cartesia", specifier = ">=1.7.1" },
     { name = "livekit-plugins-langchain", specifier = ">=1.7.1" },

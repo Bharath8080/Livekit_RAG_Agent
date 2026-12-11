@@ -14,3 +14,5 @@ wheels/
 qdrant_db/
 
 useless/
+
+uv.lock
