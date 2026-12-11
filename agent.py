@@ -9,7 +9,7 @@ from livekit.agents import (
 )
 from livekit.plugins import assemblyai, fishaudio, langchain, silero
 
-from rag import build_graph
+from assistant import build_graph
 
 # Load environment variables
 load_dotenv()
@@ -22,9 +22,12 @@ server = AgentServer()
 async def entrypoint(ctx: JobContext) -> None:
     """Entry point for the voice RAG agent."""
 
-    # Initialize the LangGraph RAG agent
+    # Initialize the LangGraph Banking & Personal Finance Advisor agent
     agent = Agent(
-        instructions="",
+        instructions=(
+            "You are a friendly, helpful Banking and Personal Finance Advisor. "
+            "Speak naturally and concisely in 1–3 short sentences without markdown or lists."
+        ),
         llm=langchain.LLMAdapter(graph=build_graph()),
     )
 
@@ -50,7 +53,10 @@ async def entrypoint(ctx: JobContext) -> None:
 
     # Generate initial greeting
     await session.generate_reply(
-        instructions="Greet the user warmly and ask how you can help."
+        instructions=(
+            "Greet the user warmly as their Banking and Personal Finance Advisor, "
+            "and ask how you can help today."
+        )
     )
 
 
