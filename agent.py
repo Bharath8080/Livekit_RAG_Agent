@@ -7,7 +7,7 @@ from livekit.agents import (
     TurnHandlingOptions,
     cli,
 )
-from livekit.plugins import assemblyai, fishaudio, langchain, silero
+from livekit.plugins import assemblyai, fishaudio, langchain, silero, gradium
 
 from assistant import build_graph
 
@@ -40,7 +40,9 @@ async def entrypoint(ctx: JobContext) -> None:
             max_turn_silence=500,
             vad_threshold=0.3,
         ),
-        tts=fishaudio.TTS(model="fishaudio/drama-3"),
+        # tts=fishaudio.TTS(model="fishaudio/drama-3"),
+        tts=gradium.TTS(
+        model_name="gradium-tts-beta",voice_id="4E45q0XDPBKgotfA"),
         vad=silero.VAD.load(activation_threshold=0.3),
         turn_handling=TurnHandlingOptions(
             turn_detection="stt",

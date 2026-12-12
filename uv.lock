@@ -517,7 +517,7 @@ dependencies = [
     { name = "langchain-tavily" },
     { name = "langchain-text-splitters" },
     { name = "langgraph" },
-    { name = "livekit-agents", extra = ["assemblyai", "deepgram", "elevenlabs", "fishaudio", "google", "groq", "langchain", "mcp", "silero", "turn-detector"] },
+    { name = "livekit-agents", extra = ["assemblyai", "deepgram", "elevenlabs", "fishaudio", "google", "gradium", "groq", "langchain", "mcp", "silero", "turn-detector"] },
     { name = "livekit-plugins-cartesia" },
     { name = "livekit-plugins-langchain" },
     { name = "pypdf" },
@@ -534,7 +534,7 @@ requires-dist = [
     { name = "langchain-tavily", specifier = ">=0.2.18" },
     { name = "langchain-text-splitters", specifier = ">=1.2.0" },
     { name = "langgraph", specifier = ">=1.2.24" },
-    { name = "livekit-agents", extras = ["assemblyai", "deepgram", "elevenlabs", "fishaudio", "google", "groq", "langchain", "mcp", "silero", "turn-detector"], specifier = "~=1.8" },
+    { name = "livekit-agents", extras = ["assemblyai", "deepgram", "elevenlabs", "fishaudio", "google", "gradium", "groq", "langchain", "mcp", "silero", "turn-detector"], specifier = "~=1.8" },
     { name = "livekit-plugins-cartesia", specifier = ">=1.7.1" },
     { name = "livekit-plugins-langchain", specifier = ">=1.7.1" },
     { name = "pypdf", specifier = ">=7.2.0" },
@@ -1400,6 +1400,9 @@ fishaudio = [
 google = [
     { name = "livekit-plugins-google" },
 ]
+gradium = [
+    { name = "livekit-plugins-gradium" },
+]
 groq = [
     { name = "livekit-plugins-groq" },
 ]
@@ -1562,6 +1565,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/12/47/4263216bab406d90d8ac6f1caf21972e97991d9d12709651801d72bfed38/livekit_plugins_google-1.9.1.tar.gz", hash = "sha256:f068a9a5fb81288439866c19b642e007c7d69b732f2d23618fc916b73652278e", size = 76758, upload-time = "2026-12-02T23:16:15.781Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ce/e4/4def791d5b252c4b456ad80b8715f760d3a2299772f8899bb9fae9e2139b/livekit_plugins_google-1.9.1-py3-none-any.whl", hash = "sha256:9dc9dbc756554d579ffeddde2a781543ff3d18467b30147881312305c38f214a", size = 87089, upload-time = "2026-12-02T23:16:14.514Z" },
+]
+
+[[package]]
+name = "livekit-plugins-gradium"
+version = "1.9.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "livekit" },
+    { name = "livekit-agents" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2f/00/60ffe61cb2ec47786fa2776e69b6b87ae01a1c551db1c17d58654d7d46fa/livekit_plugins_gradium-1.9.1.tar.gz", hash = "sha256:bd68eaa41bad1e1fddde62a79f0810c93b1932054cbae15dd8ccbdf567255cee", size = 16277, upload-time = "2026-12-02T18:34:13.483Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/63/7c/40371718b2217dd3ab5ab092ea6a75622bac487965688fe343154eef1c2d/livekit_plugins_gradium-1.9.1-py3-none-any.whl", hash = "sha256:25bca41bb1e355030348d2fd14337f227197ba3b4cb9776a43652151aa3e241a", size = 19264, upload-time = "2026-12-02T18:34:12.378Z" },
 ]
 
 [[package]]
