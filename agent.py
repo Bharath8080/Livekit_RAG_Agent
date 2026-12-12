@@ -1,4 +1,7 @@
+import os
+
 from dotenv import load_dotenv
+from langsmith.integrations.livekit import configure_livekit
 from livekit.agents import (
     Agent,
     AgentServer,
@@ -11,14 +14,16 @@ from livekit.plugins import assemblyai, fishaudio, langchain, silero, gradium
 
 from assistant import build_graph
 
-# Load environment variables
+# Load environment variables and enable LangSmith tracing if configured
 load_dotenv()
+if os.getenv("LANGSMITH_API_KEY"):
+    configure_livekit()
 
 # Create the LiveKit agent server
 server = AgentServer()
 
 
-@server.rtc_session(agent_name="medic-voice-ai")
+@server.rtc_session(agent_name="finance-voice-ai")
 async def entrypoint(ctx: JobContext) -> None:
     """Entry point for the voice RAG agent."""
 

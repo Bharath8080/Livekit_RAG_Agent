@@ -48,19 +48,19 @@ def build_graph():
         pages = [doc.page_content for doc in docs]
         return "\n\n".join(pages)
 
-    web_search = TavilySearch(max_results=3, search_depth="fast")
+    tavily_search = TavilySearch(max_results=3, search_depth="fast")
 
     return VoiceGraph(
         create_agent(
             model=ChatGroq(model=LLM_MODEL, temperature=0.1, streaming=True),
-            tools=[search_docs, web_search],
+            tools=[search_docs, tavily_search],
             system_prompt=(
                 "You are a friendly Finance Advisor voice assistant. "
                 "For greetings and small talk, greet the user as their Finance Advisor and ask how you can help. "
                 "If a question is outside banking or personal finance, politely say: "
                 "'Sorry, I can only help with banking and personal finance advice.' "
-                "Use `search_docs` for banking policies, transfer limits, loan/card fees, "
-                "fraud rules, and FD/tax rules. "
+                "ALWAYS call `search_docs` first for ANY question about banking policies, transfer limits, "
+                "loans, CIBIL scores, credit cards, fees, fraud liability, or FD/tax rules—never answer these from memory. "
                 "Use `tavily_search` for live financial data: RBI repo rates, current bank FD or loan rates, "
                 "gold or silver prices, USD/INR forex, Nifty/Sensex or mutual fund updates, "
                 "and the latest RBI, SEBI, or income tax updates. "
