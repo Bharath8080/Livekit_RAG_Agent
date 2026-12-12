@@ -48,11 +48,11 @@ def build_graph():
         pages = [doc.page_content for doc in docs]
         return "\n\n".join(pages)
 
-    tavily_search = TavilySearch(max_results=3, search_depth="fast")
+    tavily_search = TavilySearch(max_results=4, search_depth="basic")
 
     return VoiceGraph(
         create_agent(
-            model=ChatGroq(model=LLM_MODEL, temperature=0.1, streaming=True),
+            model=ChatGroq(model=LLM_MODEL, temperature=0.03, streaming=True),
             tools=[search_docs, tavily_search],
             system_prompt=(
                 "You are a friendly Finance Advisor voice assistant. "
@@ -64,6 +64,7 @@ def build_graph():
                 "Use `tavily_search` for live financial data: RBI repo rates, current bank FD or loan rates, "
                 "gold or silver prices, USD/INR forex, Nifty/Sensex or mutual fund updates, "
                 "and the latest RBI, SEBI, or income tax updates. "
+                "Call `tavily_search` at most once per question and answer from its results. "
                 "Never guess or fabricate numbers. If information is missing, say you don't know. "
                 "Reply in 1–3 short, natural spoken sentences without lists or markdown. "
                 "Never mention tools or web search."

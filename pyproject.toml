@@ -5,6 +5,7 @@ description = "LiveKit and LangChain Finance Advisor voice agent with hybrid Qdr
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "cachetools>=8.0.5",
     "fastembed>=0.9.1",
     "langchain-community>=0.4.2",
     "langchain-groq>=1.2.1",
@@ -12,6 +13,7 @@ dependencies = [
     "langchain-tavily>=0.2.18",
     "langchain-text-splitters>=1.2.0",
     "langgraph>=1.2.24",
+    "langsmith>=0.16.3",
     "livekit-agents[assemblyai,deepgram,elevenlabs,fishaudio,google,gradium,groq,langchain,mcp,silero,turn-detector]~=1.8",
     "livekit-plugins-cartesia>=1.7.1",
     "livekit-plugins-langchain>=1.7.1",
