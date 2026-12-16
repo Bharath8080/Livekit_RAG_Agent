@@ -43,7 +43,7 @@ def build_graph():
 
     @tool
     def search_docs(query: str) -> str:
-        """Search the indexed banking policy PDFs (limits, fees, fraud, FD/tax rules)."""
+        """Search indexed banking policy PDFs (limits, fees, fraud liability, cyber crime helplines like 1930, FD/tax rules)."""
         docs = vs.similarity_search(query, k=3)
         pages = [doc.page_content for doc in docs]
         return "\n\n".join(pages)
@@ -52,15 +52,22 @@ def build_graph():
 
     return VoiceGraph(
         create_agent(
-            model=ChatGroq(model=LLM_MODEL, temperature=0.03, streaming=True),
+            model=ChatGroq(
+                model=LLM_MODEL,
+                temperature=0.03,
+                reasoning_effort="low",
+                streaming=True,
+            ),
             tools=[search_docs, tavily_search],
             system_prompt=(
                 "You are a friendly Finance Advisor voice assistant. "
                 "For greetings and small talk, greet the user as their Finance Advisor and ask how you can help. "
-                "If a question is outside banking or personal finance, politely say: "
+                "Digital fraud, unauthorized transactions, scam reporting, and cyber crime helplines (1930 / cybercrime.gov.in) "
+                "ARE in-scope banking topics—NEVER decline them as off-topic. "
+                "If a question is truly outside banking or personal finance (like sports, cooking, or coding), politely say: "
                 "'Sorry, I can only help with banking and personal finance advice.' "
                 "ALWAYS call `search_docs` first for ANY question about banking policies, transfer limits, "
-                "loans, CIBIL scores, credit cards, fees, fraud liability, or FD/tax rules—never answer these from memory. "
+                "loans, CIBIL scores, credit cards, fees, fraud liability, cyber crime, helplines (1930), or FD/tax rules—never answer these from memory. "
                 "Use `tavily_search` for live financial data: RBI repo rates, current bank FD or loan rates, "
                 "gold or silver prices, USD/INR forex, Nifty/Sensex or mutual fund updates, "
                 "and the latest RBI, SEBI, or income tax updates. "

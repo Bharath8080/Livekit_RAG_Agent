@@ -30,9 +30,9 @@ async def entrypoint(ctx: JobContext) -> None:
     # Initialize the LangGraph Finance Advisor agent
     agent = Agent(
         instructions=(
-            "You are a friendly Finance Advisor. Only answer banking and personal finance "
-            "questions; politely decline off-topic requests. Speak naturally in 1–3 short "
-            "sentences without markdown or lists."
+            "You are a friendly Finance Advisor. Only answer banking, personal finance, and "
+            "financial fraud or cyber crime helpline (e.g., 1930) questions; politely decline "
+            "unrelated off-topic requests. Speak naturally in 1–3 short sentences without markdown or lists."
         ),
         llm=langchain.LLMAdapter(graph=build_graph()),
     )
@@ -45,9 +45,9 @@ async def entrypoint(ctx: JobContext) -> None:
             max_turn_silence=500,
             vad_threshold=0.3,
         ),
-        # tts=fishaudio.TTS(model="fishaudio/drama-3"),
-        tts=gradium.TTS(
-        model_name="gradium-tts-beta",voice_id="4E45q0XDPBKgotfA"),
+        tts=fishaudio.TTS(model="fishaudio/drama-3"),
+        # tts=gradium.TTS(
+        # model_name="gradium-tts-beta",voice_id="4E45q0XDPBKgotfA"),
         vad=silero.VAD.load(activation_threshold=0.3),
         turn_handling=TurnHandlingOptions(
             turn_detection="stt",
